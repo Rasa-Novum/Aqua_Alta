@@ -1,9 +1,12 @@
 {
 	"required": true,
+	"minVersion": "0.8",
 	"package": "net.rasanovum.vrseafarers.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"ExampleMixin"
+		"BoatDropMixin",
+		"BoatTickMixin",
+		"PlayerOceanTickMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

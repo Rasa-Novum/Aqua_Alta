@@ -1,4 +1,4 @@
-package net.rasanovum.vrseafarers.client.mixin;
+package net.rasanovum.aquaalta.client.mixin;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

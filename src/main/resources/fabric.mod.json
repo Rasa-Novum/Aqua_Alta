@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "via-romana-seafarers",
+	"id": "aqua-alta",
 	"version": "${version}",
-	"name": "Via Romana: Seafarers",
+	"name": "Aqua Alta",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
 		"Me!"
@@ -12,20 +12,20 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/via-romana-seafarers/icon.png",
+	"icon": "assets/aqua-alta/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.rasanovum.vrseafarers.ViaRomanaSeafarers"
+			"net.rasanovum.aquaalta.AquaAlta"
 		],
 		"client": [
-			"net.rasanovum.vrseafarers.client.ViaRomanaSeafarersClient"
+			"net.rasanovum.aquaalta.client.AquaAltaClient"
 		]
 	},
 	"mixins": [
-		"via-romana-seafarers.mixins.json",
+		"aqua-alta.mixins.json",
 		{
-			"config": "via-romana-seafarers.client.mixins.json",
+			"config": "aqua-alta.client.mixins.json",
 			"environment": "client"
 		}
 	],

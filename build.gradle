@@ -21,7 +21,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"via-romana-seafarers" {
+		"aqua-alta" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

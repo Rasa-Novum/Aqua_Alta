@@ -1,10 +1,10 @@
-package net.rasanovum.vrseafarers.config;
+package net.rasanovum.aquaalta.config;
 
 import eu.midnightdust.lib.config.MidnightConfig;
 import java.util.Arrays;
 import java.util.List;
 
-public class ViaRomanaSeafarersConfig extends MidnightConfig {
+public class AquaAltaConfig extends MidnightConfig {
 
     @Comment(category = "sinking")
     public static Comment sinkingSettings;

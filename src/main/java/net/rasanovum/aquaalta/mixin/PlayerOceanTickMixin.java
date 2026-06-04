@@ -1,7 +1,7 @@
-package net.rasanovum.vrseafarers.mixin;
+package net.rasanovum.aquaalta.mixin;
 
 import net.minecraft.tags.FluidTags;
-import net.rasanovum.vrseafarers.config.ViaRomanaSeafarersConfig;
+import net.rasanovum.aquaalta.config.AquaAltaConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -41,10 +41,10 @@ public abstract class PlayerOceanTickMixin extends LivingEntity {
                 || player.level().getFluidState(player.blockPosition().above()).is(FluidTags.WATER)
                 || player.isInWater();
 
-        if (ViaRomanaSeafarersConfig.deepOceanBiomes.contains(currentBiomeId) && isTouchingWaterBlock) {
+        if (AquaAltaConfig.deepOceanBiomes.contains(currentBiomeId) && isTouchingWaterBlock) {
             this.oceanSwimTicks++;
 
-            if (this.oceanSwimTicks > ViaRomanaSeafarersConfig.ticksBeforeSinking) {
+            if (this.oceanSwimTicks > AquaAltaConfig.ticksBeforeSinking) {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2, true, false));
                 Vec3 velocity = player.getDeltaMovement();
                 if (velocity.y > 0.0) {

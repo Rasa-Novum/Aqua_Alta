@@ -1,4 +1,4 @@
-package net.rasanovum.vrseafarers.mixin;
+package net.rasanovum.aquaalta.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.vehicle.Boat;

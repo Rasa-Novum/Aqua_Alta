@@ -1,4 +1,4 @@
-package net.rasanovum.vrseafarers.mixin;
+package net.rasanovum.aquaalta.mixin;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,7 +9,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
-import net.rasanovum.vrseafarers.config.ViaRomanaSeafarersConfig;
+import net.rasanovum.aquaalta.config.AquaAltaConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -39,15 +39,15 @@ public abstract class BoatTickMixin extends Entity {
             Holder<Biome> biomeHolder = this.level().getBiome(this.blockPosition());
             String currentBiomeId = biomeHolder.unwrapKey().map(key -> key.location().toString()).orElse("UNKNOWN");
 
-            if (ViaRomanaSeafarersConfig.deepOceanBiomes.contains(currentBiomeId)) {
-                if (ViaRomanaSeafarersConfig.tierTwoBoats.contains(boatId.toString())) {
+            if (AquaAltaConfig.deepOceanBiomes.contains(currentBiomeId)) {
+                if (AquaAltaConfig.tierTwoBoats.contains(boatId.toString())) {
                     this.sinkingCounter = 0;
                     return;
                 }
 
                 this.sinkingCounter++;
 
-                if (this.sinkingCounter > ViaRomanaSeafarersConfig.ticksBeforeSinking) {
+                if (this.sinkingCounter > AquaAltaConfig.ticksBeforeSinking) {
                     Vec3 velocity = this.getDeltaMovement();
                     this.setDeltaMovement(velocity.x, -0.25, velocity.z);
                     this.hurtMarked = true;

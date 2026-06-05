@@ -1,9 +1,12 @@
-# Via Romana: Seafarers
+# Aqua Alta
 
-## Setup
+A minecraft mod by Rasa Novum
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+Currently does the following:
 
-## License
+### Deep water hazard
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+- Treats deep ocean biomes as hazardous for players and normal ("tier 1") boats, by default includes all vanilla boats.
+- Boats will sink after a given (configurable) amount of time, same with players, in deep ocean biomes.
+- Specific boat IDs can be added to config to be marked as "tier 2", alllowing them to safely traverse deep ocean biomes.
+- Boats no longer drop their item upon breaking, they instead drop the items required to craft the boat.

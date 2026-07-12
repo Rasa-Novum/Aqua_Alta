@@ -24,7 +24,7 @@ public class AquaAltaConfig extends MidnightConfig {
     public static Comment tierSettings;
 
     @Comment(category = "tiers")
-    public static String info = "Add desired tier 2 boat IDs here. Small Ships boats are added automatically when installed.";
+    public static String info = "Add desired tier 2 boat IDs here.";
 
     @Entry(category = "tiers")
     public static List<String> tierTwoBoats = Arrays.asList(

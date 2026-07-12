@@ -6,6 +6,7 @@
 	"mixins": [
 		"BoatDropMixin",
 		"BoatTickMixin",
+		"SmallShipsTickMixin",
 		"PlayerOceanTickMixin"
 	],
 	"injectors": {

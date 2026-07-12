@@ -24,9 +24,7 @@ public final class BoatCompatibility {
 
     public static boolean isTierTwoBoat(Entity entity) {
         ResourceLocation entityId = getEntityId(entity);
-        return entityId != null
-                && (AquaAltaConfig.tierTwoBoats.contains(entityId.toString())
-                || isSmallShipsBoat(entity));
+        return entityId != null && AquaAltaConfig.tierTwoBoats.contains(entityId.toString());
     }
 
     public static boolean isSmallShipsBoat(Entity entity) {

@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
+import net.rasanovum.aquaalta.compat.BoatCompatibility;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,7 +31,7 @@ public abstract class PlayerOceanTickMixin extends LivingEntity {
     private void handlePlayerOceanFatigue(CallbackInfo ci) {
         ServerPlayer player = (ServerPlayer) (Object) this;
 
-        if (player.isCreative() || player.isSpectator() || player.isPassenger()) {
+        if (player.isCreative() || player.isSpectator() || BoatCompatibility.isProtectedPassenger(player)) {
             this.oceanSwimTicks = 0;
             return;
         }

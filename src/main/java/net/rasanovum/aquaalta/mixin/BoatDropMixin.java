@@ -6,6 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameRules;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,6 +22,12 @@ public abstract class BoatDropMixin {
         Boat boat = (Boat) (Object) this;
 
         if (!boat.level().isClientSide()) {
+            if (!boat.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+                boat.discard();
+                ci.cancel();
+                return;
+            }
+
             ItemStack boatItem = new ItemStack(boat.getDropItem());
 
             Optional<CraftingRecipe> recipeOpt = boat.level().getRecipeManager()

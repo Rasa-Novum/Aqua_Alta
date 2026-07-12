@@ -1,14 +1,13 @@
 package net.rasanovum.aquaalta.mixin;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
+import net.rasanovum.aquaalta.compat.BoatCompatibility;
 import net.rasanovum.aquaalta.config.AquaAltaConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,12 +34,11 @@ public abstract class BoatTickMixin extends Entity {
                 return;
             }
 
-            ResourceLocation boatId = BuiltInRegistries.ENTITY_TYPE.getKey(this.getType());
             Holder<Biome> biomeHolder = this.level().getBiome(this.blockPosition());
             String currentBiomeId = biomeHolder.unwrapKey().map(key -> key.location().toString()).orElse("UNKNOWN");
 
             if (AquaAltaConfig.deepOceanBiomes.contains(currentBiomeId)) {
-                if (AquaAltaConfig.tierTwoBoats.contains(boatId.toString())) {
+                if (BoatCompatibility.isTierTwoBoat(boat)) {
                     this.sinkingCounter = 0;
                     return;
                 }

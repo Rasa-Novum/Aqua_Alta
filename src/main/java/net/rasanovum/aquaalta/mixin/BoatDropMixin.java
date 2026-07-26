@@ -2,6 +2,9 @@ package net.rasanovum.aquaalta.mixin;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.vehicle.Boat;
+/*? if >=1.21 {*/
+import net.minecraft.world.entity.vehicle.VehicleEntity;
+/*?}*/
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -14,12 +17,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
 
-@Mixin(Boat.class)
+/*? if <1.21 {*/
+/*@Mixin(Boat.class)
+*//*?} else {*/
+@Mixin(VehicleEntity.class)
+/*?}*/
 public abstract class BoatDropMixin {
 
-    @Inject(method = "destroy", at = @At("HEAD"), cancellable = true)
+    /*? if <1.21 {*/
+    /*@Inject(method = "destroy", at = @At("HEAD"), cancellable = true)
+    *//*?} else {*/
+    @Inject(method = "destroy(Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("HEAD"), cancellable = true)
+    /*?}*/
     private void overrideBoatDestroyDrops(DamageSource damageSource, CallbackInfo ci) {
-        Boat boat = (Boat) (Object) this;
+        if (!((Object) this instanceof Boat boat)) {
+            return;
+        }
 
         if (!boat.level().isClientSide()) {
             if (!boat.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
@@ -32,6 +45,9 @@ public abstract class BoatDropMixin {
 
             Optional<CraftingRecipe> recipeOpt = boat.level().getRecipeManager()
                     .getAllRecipesFor(RecipeType.CRAFTING).stream()
+                    /*? if >=1.21 {*/
+                    .map(holder -> holder.value())
+                    /*?}*/
                     .filter(recipe -> recipe.getResultItem(boat.level().registryAccess()).getItem() == boatItem.getItem())
                     .findFirst();
 

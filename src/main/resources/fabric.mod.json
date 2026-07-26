@@ -16,7 +16,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"net.rasanovum.aquaalta.AquaAlta"
+			"net.rasanovum.aquaalta.loaders.fabric.AquaAltaFabric"
 		],
 		"client": [
 			"net.rasanovum.aquaalta.client.AquaAltaClient"
@@ -30,9 +30,10 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.17.2",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
-		"fabric-api": "*"
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*",
+		"rosetta_library": ">=0.1.0"
 	}
 }

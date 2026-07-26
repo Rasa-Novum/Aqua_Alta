@@ -6,6 +6,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import net.rasanovum.aquaalta.config.AquaAltaConfig;
+import net.rasanovum.rosetta.util.RegistryCompat;
 
 public final class BoatSinkingHandler {
     private BoatSinkingHandler() {
@@ -22,7 +23,7 @@ public final class BoatSinkingHandler {
 
         Holder<Biome> biomeHolder = entity.level().getBiome(entity.blockPosition());
         String currentBiomeId = biomeHolder.unwrapKey()
-                .map(key -> key.location().toString())
+                .map(key -> RegistryCompat.keyLocation(key).toString())
                 .orElse("UNKNOWN");
 
         if (!AquaAltaConfig.deepOceanBiomes.contains(currentBiomeId)

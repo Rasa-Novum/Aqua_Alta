@@ -1,11 +1,11 @@
 package net.rasanovum.aquaalta.compat;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.rasanovum.aquaalta.config.AquaAltaConfig;
+import net.rasanovum.rosetta.loaders.Platform;
 
 import java.util.Set;
 
@@ -28,7 +28,7 @@ public final class BoatCompatibility {
     }
 
     public static boolean isSmallShipsBoat(Entity entity) {
-        if (!FabricLoader.getInstance().isModLoaded(SMALL_SHIPS_MOD_ID)) {
+        if (!Platform.INSTANCE.isModLoaded(SMALL_SHIPS_MOD_ID)) {
             return false;
         }
 
@@ -52,7 +52,7 @@ public final class BoatCompatibility {
     }
 
     private static boolean isEurekaMountingEntity(Entity entity) {
-        return FabricLoader.getInstance().isModLoaded(EUREKA_MOD_ID)
+        return Platform.INSTANCE.isModLoaded(EUREKA_MOD_ID)
                 && EUREKA_MOUNTING_ENTITY_CLASS.equals(entity.getClass().getName());
     }
 

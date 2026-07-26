@@ -1,0 +1,83 @@
+plugins {
+	id 'net.neoforged.moddev'
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+def targetJavaVersion = Integer.parseInt(project.java_version as String)
+
+base {
+	archivesName = 'aqua-alta'
+}
+
+sourceSets.main.java.exclude '**/loaders/fabric/**'
+sourceSets.main.resources.srcDir rootProject.file('src/client/resources')
+
+repositories {
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+	mavenCentral()
+}
+
+neoForge {
+	version = project.neoforge_version
+	runs {
+		register('client') {
+			client()
+			ideName = 'Aqua Alta 1.21.1 NeoForge Client'
+		}
+		register('server') {
+			server()
+			ideName = 'Aqua Alta 1.21.1 NeoForge Server'
+		}
+	}
+	mods {
+		register('aqua_alta') { sourceSet sourceSets.main }
+	}
+}
+
+dependencies {
+	implementation "maven.modrinth:midnightlib:${project.midnightlib_version}"
+	implementation files(project.rosetta_jar)
+}
+
+processResources {
+	def modVersion = project.version
+	inputs.properties 'version': modVersion, 'minecraft_version': project.minecraft_version,
+			'neoforge_version': project.neoforge_version
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand 'version': modVersion, 'minecraft_version': project.minecraft_version,
+				'neoforge_version': project.neoforge_version
+	}
+	exclude 'fabric.mod.json'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = targetJavaVersion
+}
+
+tasks.withType(JavaExec).configureEach {
+	javaLauncher = javaToolchains.launcherFor {
+		languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+	}
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(targetJavaVersion)
+	targetCompatibility = JavaVersion.toVersion(targetJavaVersion)
+}
+
+jar {
+	from('LICENSE.md') { rename { "${it}_aqua-alta" } }
+}
+
+publishing {
+	publications {
+		create('mavenJava', MavenPublication) { from components.java }
+	}
+}

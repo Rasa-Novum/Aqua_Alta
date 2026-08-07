@@ -3,13 +3,13 @@
 	"id": "aqua-alta",
 	"version": "${version}",
 	"name": "Aqua Alta",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A mod that introduces deep oceans as hazards to the player when using boats not suitable for traversing them.",
 	"authors": [
-		"Me!"
+		"Rasa Novum"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://rasanovum.ca/",
+		"sources": "https://github.com/RasaNovum/aqua_alta"
 	},
 	"license": "RSL-1.0",
 	"icon": "assets/aqua-alta/icon.png",
@@ -17,17 +17,10 @@
 	"entrypoints": {
 		"main": [
 			"net.rasanovum.aquaalta.loaders.fabric.AquaAltaFabric"
-		],
-		"client": [
-			"net.rasanovum.aquaalta.client.AquaAltaClient"
 		]
 	},
 	"mixins": [
-		"aqua-alta.mixins.json",
-		{
-			"config": "aqua-alta.client.mixins.json",
-			"environment": "client"
-		}
+		"aqua-alta.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=${loader_version}",

@@ -1,5 +1,6 @@
 plugins {
 	id 'net.neoforged.moddev'
+	id 'me.modmuss50.mod-publish-plugin'
 	id 'maven-publish'
 }
 
@@ -45,6 +46,19 @@ dependencies {
 	implementation files(project.rosetta_jar)
 }
 
+def bundledRosetta = tasks.register('prepareBundledRosetta', Jar) {
+	archiveFileName = 'rosetta-library-0.1.0.jar'
+	destinationDirectory = layout.buildDirectory.dir('bundled-rosetta')
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from({ zipTree(file(project.rosetta_jar)) }) {
+		exclude 'META-INF/neoforge.mods.toml'
+	}
+	from(rootProject.file('templates/rosetta-neoforge.mods.toml')) {
+		into 'META-INF'
+		rename { 'neoforge.mods.toml' }
+	}
+}
+
 processResources {
 	def modVersion = project.version
 	inputs.properties 'version': modVersion, 'minecraft_version': project.minecraft_version,
@@ -52,6 +66,10 @@ processResources {
 	filesMatching('META-INF/neoforge.mods.toml') {
 		expand 'version': modVersion, 'minecraft_version': project.minecraft_version,
 				'neoforge_version': project.neoforge_version
+	}
+	from(rootProject.file('templates/rosetta-jarjar-metadata.json')) {
+		into 'META-INF/jarjar'
+		rename { 'metadata.json' }
 	}
 	exclude 'fabric.mod.json'
 }
@@ -73,7 +91,11 @@ java {
 }
 
 jar {
+	dependsOn bundledRosetta
 	from('LICENSE.md') { rename { "${it}_aqua-alta" } }
+	from(bundledRosetta.flatMap { it.archiveFile }) {
+		into 'META-INF/jarjar'
+	}
 }
 
 publishing {

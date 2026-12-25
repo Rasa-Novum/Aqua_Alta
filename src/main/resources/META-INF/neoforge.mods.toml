@@ -10,7 +10,7 @@ displayName = "Aqua Alta"
 description = '''Deep-ocean hazards for players and boats.'''
 authors = "Rasa Novum"
 displayURL = "https://rasanovum.ca"
-logoFile = "assets/aqua-alta/icon.png"
+logoFile = "assets/aqua-alta/logo.png"
 
 [[mixins]]
 config = "aqua-alta.mixins.json"

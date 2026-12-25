@@ -12,7 +12,7 @@
 		"sources": "https://github.com/RasaNovum/aqua_alta"
 	},
 	"license": "RSL-1.0",
-	"icon": "assets/aqua-alta/icon.png",
+	"icon": "assets/aqua-alta/logo.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -21,6 +21,11 @@
 	},
 	"mixins": [
 		"aqua-alta.mixins.json"
+	],
+	"jars": [
+		{
+			"file": "META-INF/jars/${rosetta_bundle_name}"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=${loader_version}",

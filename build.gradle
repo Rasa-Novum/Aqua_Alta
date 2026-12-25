@@ -1,5 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'me.modmuss50.mod-publish-plugin'
 	id 'maven-publish'
 }
 
@@ -46,10 +47,12 @@ dependencies {
 processResources {
 	def modVersion = project.version
 	inputs.properties 'version': modVersion, 'minecraft_version': project.minecraft_version,
-			'loader_version': project.fabric_loader_min_version, 'java_version': project.java_version
+			'loader_version': project.fabric_loader_min_version, 'java_version': project.java_version,
+			'rosetta_bundle_name': project.rosetta_bundle_name
 	filesMatching('fabric.mod.json') {
 		expand 'version': modVersion, 'minecraft_version': project.minecraft_version,
-				'loader_version': project.fabric_loader_min_version, 'java_version': project.java_version
+				'loader_version': project.fabric_loader_min_version, 'java_version': project.java_version,
+				'rosetta_bundle_name': project.rosetta_bundle_name
 	}
 	exclude 'META-INF/neoforge.mods.toml'
 }
@@ -72,6 +75,10 @@ java {
 
 jar {
 	from('LICENSE.md') { rename { "${it}_${project.name}" } }
+	from(file(project.rosetta_jar)) {
+		into 'META-INF/jars'
+		rename { project.rosetta_bundle_name }
+	}
 }
 
 publishing {

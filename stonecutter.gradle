@@ -1,12 +1,63 @@
+import me.modmuss50.mpp.ModPublishExtension
+import me.modmuss50.mpp.ReleaseType
+
 plugins {
 	id 'dev.kikugie.stonecutter'
 	id 'net.neoforged.moddev' version '2.0.141' apply false
+	id 'me.modmuss50.mod-publish-plugin' version '2.2.1' apply false
 }
 
-stonecutter.active '1.21.1-fabric'
+stonecutter.active '1.21.1-neoforge'
 
 stonecutter {
 	parameters { params ->
 		params.constants.match(params.node.metadata.project.substring(params.node.metadata.project.lastIndexOf('-') + 1), 'fabric', 'neoforge')
+	}
+}
+
+subprojects {
+	pluginManager.withPlugin('me.modmuss50.mod-publish-plugin') {
+		afterEvaluate {
+			def mc = property('minecraft_version').toString()
+			def loader = project.name.substring(project.name.lastIndexOf('-') + 1)
+			def loaderLabel = loader == 'neoforge' ? 'NeoForge' : (loader == 'fabric' ? 'Fabric' : loader)
+
+			extensions.configure(ModPublishExtension) { ext ->
+				ext.file.set(
+					loader == 'fabric'
+						? tasks.named('remapJar').flatMap { it.archiveFile }
+						: tasks.named('jar').flatMap { it.archiveFile }
+				)
+				ext.displayName.set("Aqua Alta ${project.version} (${mc} ${loaderLabel})")
+				ext.version.set("${project.version}+${mc}-${loader}")
+				ext.changelog.set(providers.provider {
+					def f = rootProject.file('CHANGELOG.md')
+					f.exists() ? f.text.trim() : ''
+				})
+				ext.type.set(project.version.toString().contains('-') ? ReleaseType.BETA : ReleaseType.STABLE)
+				ext.modLoaders.add(loader)
+				ext.dryRun.set(providers.gradleProperty('publish.dryRun').map { it.toBoolean() }.orElse(false))
+
+				def modrinthId = findProperty('publish.modrinth_id')?.toString()?.trim() ?: ''
+				if (!modrinthId.isEmpty()) {
+					ext.modrinth {
+						projectId.set(modrinthId)
+						accessToken.set(providers.environmentVariable('MODRINTH_TOKEN'))
+						minecraftVersions.add(mc)
+					}
+				}
+
+				def curseforgeId = findProperty('publish.curseforge_id')?.toString()?.trim() ?: ''
+				if (!curseforgeId.isEmpty()) {
+					ext.curseforge {
+						projectId.set(curseforgeId)
+						accessToken.set(providers.environmentVariable('CURSEFORGE_TOKEN'))
+						minecraftVersions.add(mc)
+						client.set(true)
+						server.set(true)
+					}
+				}
+			}
+		}
 	}
 }

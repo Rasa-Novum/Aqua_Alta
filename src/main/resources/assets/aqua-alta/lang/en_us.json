@@ -1,0 +1,14 @@
+{
+  "aqua-alta.midnightconfig.title": "Aqua Alta Config",
+  "aqua-alta.midnightconfig.category.sinking": "Sinking",
+  "aqua-alta.midnightconfig.category.tiers": "Boat Tiers",
+  "aqua-alta.midnightconfig.sinkingSettings": "Ocean Sinking Settings",
+  "aqua-alta.midnightconfig.ticksBeforeSinking": "Ticks before sinking",
+  "aqua-alta.midnightconfig.ticksBeforeSinking.tooltip": "Number of ticks a tier 1 boat or swimming player can remain in a hazardous ocean before starting to sink.",
+  "aqua-alta.midnightconfig.deepOceanBiomes": "Hazardous Biomes",
+  "aqua-alta.midnightconfig.deepOceanBiomes.tooltip": "Biome IDs treated as hazardous oceans where tier 1 boats and players will sink.",
+  "aqua-alta.midnightconfig.tierSettings": "Tier 2 Boats",
+  "aqua-alta.midnightconfig.info": "Add IDs of tier 2 boats that can safely traverse hazardous oceans.",
+  "aqua-alta.midnightconfig.tierTwoBoats": "Tier 2 boats",
+  "aqua-alta.midnightconfig.tierTwoBoats.tooltip": "Entity IDs of boats that can safely cross hazardous ocean biomes without sinking."
+}

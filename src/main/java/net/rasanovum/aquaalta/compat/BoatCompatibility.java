@@ -7,6 +7,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.rasanovum.aquaalta.config.AquaAltaConfig;
 import net.rasanovum.rosetta.loaders.Platform;
 
+import java.lang.reflect.Method;
 import java.util.Set;
 
 public final class BoatCompatibility {
@@ -18,6 +19,10 @@ public final class BoatCompatibility {
             "cannon_ball",
             "ship_part"
     );
+
+    private static volatile boolean smallShipsMethodsLookedUp = false;
+    private static Method smallShipsIsSinkingMethod;
+    private static Method smallShipsIsSunkenMethod;
 
     private BoatCompatibility() {
     }
@@ -36,6 +41,42 @@ public final class BoatCompatibility {
         return entityId != null
                 && SMALL_SHIPS_MOD_ID.equals(entityId.getNamespace())
                 && !SMALL_SHIPS_NON_BOAT_ENTITY_IDS.contains(entityId.getPath());
+    }
+
+    public static boolean isSmallShipsSinkingOrSunken(Entity entity) {
+        if (!isSmallShipsBoat(entity)) {
+            return false;
+        }
+
+        ensureSmallShipsMethods(entity.getClass());
+        try {
+            if (smallShipsIsSinkingMethod != null && Boolean.TRUE.equals(smallShipsIsSinkingMethod.invoke(entity))) {
+                return true;
+            }
+            if (smallShipsIsSunkenMethod != null && Boolean.TRUE.equals(smallShipsIsSunkenMethod.invoke(entity))) {
+                return true;
+            }
+        } catch (ReflectiveOperationException ignored) {
+            return false;
+        }
+        return false;
+    }
+
+    private static void ensureSmallShipsMethods(Class<?> entityClass) {
+        if (smallShipsMethodsLookedUp) {
+            return;
+        }
+        try {
+            smallShipsIsSinkingMethod = entityClass.getMethod("isSinking");
+        } catch (NoSuchMethodException ignored) {
+            smallShipsIsSinkingMethod = null;
+        }
+        try {
+            smallShipsIsSunkenMethod = entityClass.getMethod("isSunken");
+        } catch (NoSuchMethodException ignored) {
+            smallShipsIsSunkenMethod = null;
+        }
+        smallShipsMethodsLookedUp = true;
     }
 
     public static boolean isProtectedPassenger(Entity passenger) {

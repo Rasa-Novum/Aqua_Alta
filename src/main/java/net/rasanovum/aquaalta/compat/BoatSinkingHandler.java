@@ -12,6 +12,8 @@ public final class BoatSinkingHandler {
     private static final int WARNING_INTERVAL_TICKS = 10;
     private static final int WARNING_HURT_TIME = 10;
     private static final float WARNING_DAMAGE = 5.0F;
+    private static final int SMALL_SHIPS_DAMAGE_INTERVAL_TICKS = 10;
+    private static final float SMALL_SHIPS_UNDERWATER_DAMAGE = 15.0F;
 
     private BoatSinkingHandler() {
     }
@@ -21,7 +23,8 @@ public final class BoatSinkingHandler {
             return 0;
         }
 
-        if (boat.getFirstPassenger() == null) {
+        boolean alreadySinking = sinkingCounter > AquaAltaConfig.ticksBeforeSinking;
+        if (!alreadySinking && boat.getFirstPassenger() == null) {
             return 0;
         }
 
@@ -35,6 +38,12 @@ public final class BoatSinkingHandler {
             return 0;
         }
 
+        boolean isSmallShip = BoatCompatibility.isSmallShipsBoat(boat);
+        if (isSmallShip && BoatCompatibility.isSmallShipsSinkingOrSunken(boat)) {
+            // Small Ships has taken over with its own sinking/sunken state; let it finish naturally.
+            return sinkingCounter;
+        }
+
         int nextSinkingCounter = sinkingCounter + 1;
         if (nextSinkingCounter <= AquaAltaConfig.ticksBeforeSinking) {
             if (nextSinkingCounter == 1 || nextSinkingCounter % WARNING_INTERVAL_TICKS == 0) {
@@ -46,6 +55,13 @@ public final class BoatSinkingHandler {
             Vec3 velocity = entity.getDeltaMovement();
             entity.setDeltaMovement(velocity.x, -0.25, velocity.z);
             entity.hurtMarked = true;
+
+            if (isSmallShip) {
+                int ticksUnderwater = nextSinkingCounter - AquaAltaConfig.ticksBeforeSinking;
+                if (ticksUnderwater == 1 || ticksUnderwater % SMALL_SHIPS_DAMAGE_INTERVAL_TICKS == 0) {
+                    boat.hurt(boat.damageSources().drown(), SMALL_SHIPS_UNDERWATER_DAMAGE);
+                }
+            }
         }
 
         return nextSinkingCounter;

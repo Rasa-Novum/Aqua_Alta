@@ -6,8 +6,13 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import net.rasanovum.aquaalta.config.AquaAltaConfig;
+import net.rasanovum.rosetta.util.RegistryCompat;
 
 public final class BoatSinkingHandler {
+    private static final int WARNING_INTERVAL_TICKS = 10;
+    private static final int WARNING_HURT_TIME = 10;
+    private static final float WARNING_DAMAGE = 5.0F;
+
     private BoatSinkingHandler() {
     }
 
@@ -22,7 +27,7 @@ public final class BoatSinkingHandler {
 
         Holder<Biome> biomeHolder = entity.level().getBiome(entity.blockPosition());
         String currentBiomeId = biomeHolder.unwrapKey()
-                .map(key -> key.location().toString())
+                .map(key -> RegistryCompat.keyLocation(key).toString())
                 .orElse("UNKNOWN");
 
         if (!AquaAltaConfig.deepOceanBiomes.contains(currentBiomeId)
@@ -31,7 +36,13 @@ public final class BoatSinkingHandler {
         }
 
         int nextSinkingCounter = sinkingCounter + 1;
-        if (nextSinkingCounter > AquaAltaConfig.ticksBeforeSinking) {
+        if (nextSinkingCounter <= AquaAltaConfig.ticksBeforeSinking) {
+            if (nextSinkingCounter == 1 || nextSinkingCounter % WARNING_INTERVAL_TICKS == 0) {
+                boat.setHurtDir(-boat.getHurtDir());
+                boat.setHurtTime(WARNING_HURT_TIME);
+                boat.setDamage(Math.max(boat.getDamage(), WARNING_DAMAGE));
+            }
+        } else {
             Vec3 velocity = entity.getDeltaMovement();
             entity.setDeltaMovement(velocity.x, -0.25, velocity.z);
             entity.hurtMarked = true;

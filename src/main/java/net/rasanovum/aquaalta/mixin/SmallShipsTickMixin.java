@@ -20,7 +20,11 @@ public abstract class SmallShipsTickMixin extends Entity {
         super(type, level);
     }
 
-    @Inject(method = "method_5773", at = @At("TAIL"))
+    /*? if <1.21 {*/
+    /*@Inject(method = "method_5773", at = @At("TAIL"))
+    *//*?} else {*/
+    @Inject(method = "tick", at = @At("TAIL"))
+    /*?}*/
     private void forceOceanSinkingAfterSmallShipsTick(CallbackInfo ci) {
         this.aquaAlta$sinkingCounter = BoatSinkingHandler.tick(this, this.aquaAlta$sinkingCounter);
     }

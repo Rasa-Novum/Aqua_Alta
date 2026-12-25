@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "RSL-1.0"
+issueTrackerURL = "https://github.com/RasaNovum/aqua_alta/issues"
+
+[[mods]]
+modId = "aqua_alta"
+version = "${version}"
+displayName = "Aqua Alta"
+description = '''Deep-ocean hazards for players and boats.'''
+authors = "Rasa Novum"
+displayURL = "https://rasanovum.ca"
+logoFile = "assets/aqua-alta/logo.png"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[mixins]]
+config = "aqua-alta.mixins.json"
+
+[[dependencies.aqua_alta]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.aqua_alta]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.aqua_alta]]
+modId = "rosetta_library"
+type = "required"
+versionRange = "[${rosetta},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aqua_alta]]
+modId = "rosetta_config"
+type = "required"
+versionRange = "[${rosetta},)"
+ordering = "AFTER"
+side = "BOTH"

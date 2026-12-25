@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.phys.Vec3;
 import net.rasanovum.aquaalta.compat.BoatCompatibility;
+import net.rasanovum.rosetta.util.RegistryCompat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,7 +38,9 @@ public abstract class PlayerOceanTickMixin extends LivingEntity {
         }
 
         Holder<Biome> biomeHolder = player.level().getBiome(player.blockPosition());
-        String currentBiomeId = biomeHolder.unwrapKey().map(key -> key.location().toString()).orElse("UNKNOWN");
+        String currentBiomeId = biomeHolder.unwrapKey()
+                .map(key -> RegistryCompat.keyLocation(key).toString())
+                .orElse("UNKNOWN");
         boolean isTouchingWaterBlock = player.level().getFluidState(player.blockPosition()).is(FluidTags.WATER)
                 || player.level().getFluidState(player.blockPosition().above()).is(FluidTags.WATER)
                 || player.isInWater();

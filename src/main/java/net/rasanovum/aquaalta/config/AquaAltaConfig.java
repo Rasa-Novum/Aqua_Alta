@@ -24,12 +24,10 @@ public class AquaAltaConfig extends MidnightConfig {
     public static Comment tierSettings;
 
     @Comment(category = "tiers")
-    public static String info = "Add desired tier 2 boat IDs here.";
+    public static Comment info;
 
     @Entry(category = "tiers")
     public static List<String> tierTwoBoats = Arrays.asList(
-            "some_modid:iron_boat",
-            "another_modid:obsidian_boat",
             "smallships:cog",
             "smallships:brigg",
             "smallships:galley",

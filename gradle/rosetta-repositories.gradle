@@ -1,0 +1,32 @@
+def checkoutOptions = new Properties()
+def localPropsFile = rootProject.file('rosetta-local.properties')
+if (localPropsFile.exists()) {
+	localPropsFile.withReader('UTF-8') { checkoutOptions.load(it) }
+}
+
+def option = { String name, String defaultValue ->
+	providers.gradleProperty(name).getOrElse(checkoutOptions.getProperty(name, defaultValue))
+}
+
+def mode = option('rosetta.maven', 'remote')
+if (!(mode in ['local', 'remote'])) {
+	throw new IllegalArgumentException("rosetta.maven must be local or remote (got '${mode}')")
+}
+
+def rosettaRepository = mode == 'local'
+	? rootProject.file(option('rosetta.maven.path', '../Rosetta_Library/build/maven-repository')).toURI()
+	: URI.create('https://raw.githubusercontent.com/Rasa-Novum/Rosetta_Library/maven/')
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = mode == 'local' ? 'localRosetta' : 'remoteRosetta'
+				url = rosettaRepository
+			}
+		}
+		filter {
+			includeGroup 'net.rasanovum.rosetta'
+		}
+	}
+}

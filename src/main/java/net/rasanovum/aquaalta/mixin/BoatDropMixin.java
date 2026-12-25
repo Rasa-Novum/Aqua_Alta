@@ -5,12 +5,15 @@ import net.minecraft.world.entity.vehicle.Boat;
 /*? if >=1.21 {*/
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 /*?}*/
+import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameRules;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -41,30 +44,51 @@ public abstract class BoatDropMixin {
                 return;
             }
 
-            ItemStack boatItem = new ItemStack(boat.getDropItem());
-
-            Optional<CraftingRecipe> recipeOpt = boat.level().getRecipeManager()
-                    .getAllRecipesFor(RecipeType.CRAFTING).stream()
-                    /*? if >=1.21 {*/
-                    .map(holder -> holder.value())
-                    /*?}*/
-                    .filter(recipe -> recipe.getResultItem(boat.level().registryAccess()).getItem() == boatItem.getItem())
-                    .findFirst();
-
-            if (recipeOpt.isPresent()) {
-                CraftingRecipe recipe = recipeOpt.get();
-
-                for (Ingredient ingredient : recipe.getIngredients()) {
-                    if (!ingredient.isEmpty()) {
-                        ItemStack ingredientDrop = ingredient.getItems()[0].copy();
-
-                        boat.spawnAtLocation(ingredientDrop);
-                    }
-                }
-
+            if (aquaAlta$dropCraftingIngredients(boat, boat.getDropItem(), 0)) {
                 boat.discard();
                 ci.cancel();
             }
         }
+    }
+
+    @Unique
+    private static boolean aquaAlta$dropCraftingIngredients(Boat boat, Item targetItem, int depth) {
+        if (depth > 2) {
+            return false;
+        }
+
+        Optional<CraftingRecipe> recipeOpt = boat.level().getRecipeManager()
+                .getAllRecipesFor(RecipeType.CRAFTING).stream()
+                /*? if >=1.21 {*/
+                .map(holder -> holder.value())
+                /*?}*/
+                .filter(recipe -> recipe.getResultItem(boat.level().registryAccess()).getItem() == targetItem)
+                .findFirst();
+
+        if (recipeOpt.isEmpty()) {
+            return false;
+        }
+
+        for (Ingredient ingredient : recipeOpt.get().getIngredients()) {
+            if (ingredient.isEmpty()) {
+                continue;
+            }
+
+            ItemStack[] items = ingredient.getItems();
+            if (items.length == 0) {
+                continue;
+            }
+
+            ItemStack ingredientDrop = items[0].copy();
+            // Expand nested BoatItem ingredients (e.g. ChestBoat -> Boat + Chest -> Planks + Chest)
+            if (ingredientDrop.getItem() instanceof BoatItem && depth < 2
+                    && aquaAlta$dropCraftingIngredients(boat, ingredientDrop.getItem(), depth + 1)) {
+                continue;
+            }
+
+            boat.spawnAtLocation(ingredientDrop);
+        }
+
+        return true;
     }
 }

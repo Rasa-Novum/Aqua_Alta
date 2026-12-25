@@ -11,7 +11,7 @@ group = project.maven_group
 def targetJavaVersion = Integer.parseInt(project.java_version as String)
 
 base {
-	archivesName = 'aqua-alta'
+	archivesName = "aqua-alta-${project.name}"
 }
 
 sourceSets.main.java.exclude '**/loaders/fabric/**'

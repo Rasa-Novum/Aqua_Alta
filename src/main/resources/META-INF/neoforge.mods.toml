@@ -30,15 +30,15 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.aqua_alta]]
-modId = "midnightlib"
+modId = "rosetta_library"
 type = "required"
-versionRange = "[1.9.0,)"
-ordering = "NONE"
+versionRange = "[${rosetta},)"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.aqua_alta]]
-modId = "rosetta_library"
+modId = "rosetta_config"
 type = "required"
-versionRange = "[0.1.0,)"
-ordering = "BEFORE"
+versionRange = "[${rosetta},)"
+ordering = "AFTER"
 side = "BOTH"

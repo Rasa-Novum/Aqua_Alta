@@ -4,6 +4,8 @@ plugins {
 	id 'maven-publish'
 }
 
+apply from: rootProject.file('gradle/rosetta-repositories.gradle')
+
 version = project.mod_version
 group = project.maven_group
 def targetJavaVersion = Integer.parseInt(project.java_version as String)
@@ -16,11 +18,6 @@ sourceSets.main.java.exclude '**/loaders/fabric/**'
 sourceSets.main.resources.srcDir rootProject.file('src/client/resources')
 
 repositories {
-	maven {
-		name = 'Modrinth'
-		url = 'https://api.modrinth.com/maven'
-		content { includeGroup 'maven.modrinth' }
-	}
 	mavenCentral()
 }
 
@@ -42,34 +39,26 @@ neoForge {
 }
 
 dependencies {
-	implementation "maven.modrinth:midnightlib:${project.midnightlib_version}"
-	implementation files(project.rosetta_jar)
-}
-
-def bundledRosetta = tasks.register('prepareBundledRosetta', Jar) {
-	archiveFileName = 'rosetta-library-0.1.0.jar'
-	destinationDirectory = layout.buildDirectory.dir('bundled-rosetta')
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	from({ zipTree(file(project.rosetta_jar)) }) {
-		exclude 'META-INF/neoforge.mods.toml'
-	}
-	from(rootProject.file('templates/rosetta-neoforge.mods.toml')) {
-		into 'META-INF'
-		rename { 'neoforge.mods.toml' }
+	def rosettaVersion = project.property('deps.rosetta')
+	for (def module : ['rosetta', 'rosetta-config']) {
+		def coordinate = "net.rasanovum.rosetta:${module}-${project.name}:${rosettaVersion}"
+		implementation coordinate
+		jarJar coordinate
 	}
 }
 
 processResources {
 	def modVersion = project.version
-	inputs.properties 'version': modVersion, 'minecraft_version': project.minecraft_version,
-			'neoforge_version': project.neoforge_version
+	def rosettaVersion = project.property('deps.rosetta')
+	def props = [
+		'version': modVersion,
+		'minecraft_version': project.minecraft_version,
+		'neoforge_version': project.neoforge_version,
+		'rosetta': rosettaVersion
+	]
+	inputs.properties props
 	filesMatching('META-INF/neoforge.mods.toml') {
-		expand 'version': modVersion, 'minecraft_version': project.minecraft_version,
-				'neoforge_version': project.neoforge_version
-	}
-	from(rootProject.file('templates/rosetta-jarjar-metadata.json')) {
-		into 'META-INF/jarjar'
-		rename { 'metadata.json' }
+		expand props
 	}
 	exclude 'fabric.mod.json'
 }
@@ -91,11 +80,7 @@ java {
 }
 
 jar {
-	dependsOn bundledRosetta
 	from('LICENSE.md') { rename { "${it}_aqua-alta" } }
-	from(bundledRosetta.flatMap { it.archiveFile }) {
-		into 'META-INF/jarjar'
-	}
 }
 
 publishing {
